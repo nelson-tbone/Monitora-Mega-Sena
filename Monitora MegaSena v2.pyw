@@ -97,17 +97,6 @@ def main():
     ultimo_concurso_salvo = carregar_valor(ULTIMO_CONCURSO_ARQUIVO)
     contador_atual = carregar_valor(CONTA_ARQUIVO)
 
-    # mensagem de processamento genérico
-    mensagem = (
-        f"Concurso: {numero_concurso} ({data_concurso})\n"
-        f"Resultado: {resultados_texto}\n"
-        #f"Último concurso salvo: {ultimo_concurso_salvo}, "
-        f"{f'🚨' if acumulou else f'🟢'} Acumulou: {f'Sim, {contador_atual} vezes' if acumulou else 'Não'}\n"
-        f"Verificado em: {hoje.strftime('%d/%m/%Y %H:%M')};"
-    )
-    enviar_notificacao_windows_generica(mensagem)
-
-
     # Só processa se for um concurso novo que ainda não foi analisado
     if numero_concurso > ultimo_concurso_salvo:
         if acumulou:
@@ -122,6 +111,16 @@ def main():
         # Atualiza os arquivos locais com o status atual
         salvar_valor(CONTA_ARQUIVO, contador_atual)
         salvar_valor(ULTIMO_CONCURSO_ARQUIVO, numero_concurso)
+
+    # depois que verificou se acumulou e atualizou as variáveis (se for o caso), envia notificação genérica
+    mensagem = (
+        f"Concurso: {numero_concurso} ({data_concurso})\n"
+        f"Resultado: {resultados_texto}\n"
+        #f"Último concurso salvo: {ultimo_concurso_salvo}, "
+        f"{f'🚨' if acumulou else f'🟢'} Acumulou: {f'Sim, {contador_atual} vezes' if acumulou else 'Não'}\n"
+        f"Verificado em: {hoje.strftime('%d/%m/%Y %H:%M')};"
+    )
+    enviar_notificacao_windows_generica(mensagem)
 
 # isso aqui serve para se o script for importado para outro script, ele não executa o main() automaticamente, 
 # mas se for executado diretamente (via linha de comando ou agendado), ele chama a função main() e executa.
