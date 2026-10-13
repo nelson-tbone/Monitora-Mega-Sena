@@ -20,7 +20,7 @@ INSTRUÇÕES DE INSTALAÇÃO:
 3 - opcionalmente vc pode abrir o script no vscode e executar para ver se está tudo ok, ou executar direto com o python.
 4 - agendar a execução do script da seguinte forma:
   * Criar uma tarefa no agendador de tarefas:
-    * o trigger (gatilho) pode ser à sua escolha, eu agendei diário, as 19h;
+    * o trigger (gatilho) pode ser à sua escolha, eu agendei diário, as 21:10h (10 minutos após o horário normal dos sorteios);
     * ação: executar programa:
       * Programa: "[caminho do seu pythonw]\Python\bin\pythonw.exe"
       * Argumentos: "[caminho onde vc salvou o script]\Monitora MegaSena v2.pyw"
