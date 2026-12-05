@@ -12,8 +12,8 @@ ICONE_DO_APP = os.path.abspath("icone da caixa.ico")
 def ler_dados_caixa():
     # Lista de APIs alternativas para tentar em sequência caso uma falhe
     fontes = [
-        {"url": "https://api.guidi.dev.br/loteria/megasena/ultimo", "tipo": "guidi"},
-        {"url": "https://loteriascaixa-api.herokuapp.com/api/megasena/latest", "tipo": "guto-alves"} 
+        {"url": "https://loteriascaixa-api.herokuapp.com/api/megasena/latest", "tipo": "guto-alves"},
+        {"url": "https://api.guidi.dev.br/loteria/megasena/ultimo", "tipo": "guidi"}
     ]
     
     for fonte in fontes:
